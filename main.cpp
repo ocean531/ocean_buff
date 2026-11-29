@@ -56,7 +56,7 @@ int main(int argc, char **argv)
     int processed = 0;
     buff_algo::StatusType last_status = buff_algo::StatusType::LOST;
     
-    VideoClip clip = openMiddleClip(root / "测试视频/符1.avi");
+    VideoClip clip = openMiddleClip(root / "测试视频/符3.avi");
     //auto capture = openVideo(root / "测试视频/符.avi");
     //std::optional<RuneDetectionFrame> rune = runRune(config, 0 , root , output_dir , frame);
 
@@ -97,18 +97,20 @@ int main(int argc, char **argv)
 
     //pnp解算 
     const std::vector<buff_algo::Pose3f> poses = solver.solve_pnp(selected);
+
     if (!poses.empty()){
         tracker.push(buff_algo::Buff(poses[0]));
     };
 
     //tracker更新
     const double timestamp = clip.video.get(cv::CAP_PROP_POS_MSEC) / 1000.0; //毫秒要转成秒
+
     tracker.update(timestamp); //时间戳，需改为同济形式
 
     buff_algo::BuffState state = tracker.get_state(); //拟合结果
 
     predictor.set_state(state, timestamp, timestamp);
-    //auto x = predictor.predict_position(0.1f);
+    auto x = predictor.predict_position(0.1f);
 
     //std::cout<<x<<std::endl;
     //打印调试信息

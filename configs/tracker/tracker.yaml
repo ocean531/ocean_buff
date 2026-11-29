@@ -39,7 +39,7 @@ buff_tracker:
       max_omega: 2.0
       min_amplitude: 0.780
       max_amplitude: 1.045
-      min_inliers: 100
+      min_inliers: 170
       max_abs_speed: 2.090
     ekf_roll:
       process_noise: !!opencv-matrix
@@ -82,7 +82,7 @@ buff_tracker:
 
   big_buff_status:
     max_temp_lost_frames: 40
-    max_converging_frames: 300
+    max_converging_frames: 150
 
   temp_lost_return_frames: 5
   err_queue_size: 0

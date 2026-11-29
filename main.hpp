@@ -39,8 +39,6 @@ struct VideoClip
     std::uint64_t frame_limit = 0;
 };
 
-// 展示片段时长（秒）。
-constexpr double kShowcaseSeconds = 9.0;
 
 fs::path projectRoot(int argc, char **argv)
 {
@@ -65,7 +63,7 @@ VideoClip openMiddleClip(const fs::path &path)
         !std::isfinite(frame_count) || frame_count <= 0.0)
         throw std::runtime_error("测试视频帧率或帧数无效: " + path.string());
 
-    const double clip_frames = std::min(frame_count, kShowcaseSeconds * fps);
+    const double clip_frames = frame_count;
     const double start_frame = std::max(0.0, (frame_count - clip_frames) / 2.0);
     if (!video.set(cv::CAP_PROP_POS_FRAMES, std::floor(start_frame)))
         throw std::runtime_error("无法定位测试视频中段: " + path.string());
