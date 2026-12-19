@@ -8,6 +8,7 @@ namespace buff_algo {
 
 enum class StatusType : int {
     CONVERGING = 0,
+    CON_TEMP_LOST = 4,  //收敛时的templost
     TRACKING = 1,
     TEMP_LOST = 2,
     LOST = 3

@@ -56,22 +56,28 @@ int main(int argc, char **argv)
     int processed = 0;
     buff_algo::StatusType last_status = buff_algo::StatusType::LOST;
     
-    VideoClip clip = openMiddleClip(root / "测试视频/符3.avi");
+    VideoClip clip = openMiddleClip(root / "测试视频/符.avi");
     //auto capture = openVideo(root / "测试视频/符.avi");
     //std::optional<RuneDetectionFrame> rune = runRune(config, 0 , root , output_dir , frame);
+    //std::cout<<clip.frame_limit<<std::endl;
 
     while(submitted < clip.frame_limit && clip.video.read(frame))
     { //主循环入口
 
     ++submitted;
     //capture.read(frame);
+    auto t0 = std::chrono::steady_clock::now();
     auto rune = run(detector , frame , 1);
+    auto t1 = std::chrono::steady_clock::now();
+    
+    std::chrono::duration<double> d = t1 - t0;
+    //std::cout<<(1000/(d.count() * 1000))<<std::endl;
 
     cv::imshow("img" , rune->image);
     if (cv::waitKey(1) == 27)  // ESC 键退出
             break;
 
-    
+
     std::vector<buff_algo::BuffDetection> detections ;//算法需要的类型
     detections.reserve(100);
 
@@ -95,7 +101,7 @@ int main(int argc, char **argv)
     std::vector<buff_algo::BuffDetection> selected;
     selector.select_buffs(detections, selected);
 
-    //pnp解算 
+    //pnp解算
     const std::vector<buff_algo::Pose3f> poses = solver.solve_pnp(selected);
 
     if (!poses.empty()){
